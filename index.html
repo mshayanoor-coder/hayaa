@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer IQ - Comprehensive Financial Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo-area">
+            <h2>FreelancerIQ</h2>
+            <p class="tagline">Enlightenment Through Knowledge</p>
+        </div>
+        <div class="currency-selector">
+            <label for="global-currency">Currency:</label>
+            <select id="global-currency" onchange="updateCurrencySymbol()">
+                <option value="PKR">PKR (₨)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="AED">AED (د.إ)</option>
+            </select>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('dashboard')">Dashboard</button>
+        <button class="tab-btn" onclick="switchTab('calculators')">11 Profession Calculators</button>
+        <button class="tab-btn" onclick="switchTab('expenses')">House Expense Tracker</button>
+        <button class="tab-btn" onclick="switchTab('comparison')">Platform Comparison</button>
+        <button class="tab-btn" onclick="switchTab('invoice')">Invoice Generator</button>
+    </nav>
+
+    <main class="container">
+        <!-- DASHBOARD TAB -->
+        <section id="dashboard" class="tab-content active">
+            <h2>Financial Dashboard</h2>
+            <p>Your combined freelance earnings vs household expenditures.</p>
+            <div class="grid-3">
+                <div class="card status-income">
+                    <h3>Total Freelance Net Profit</h3>
+                    <p class="stat-val"><span class="curr-sym">₨</span><span id="dash-net-income">0.00</span></p>
+                </div>
+                <div class="card status-expense">
+                    <h3>Total House Expenses</h3>
+                    <p class="stat-val"><span class="curr-sym">₨</span><span id="dash-total-expenses">0.00</span></p>
+                </div>
+                <div class="card status-net">
+                    <h3>Real Net Income (Take Home)</h3>
+                    <p class="stat-val"><span class="curr-sym">₨</span><span id="dash-real-takehome">0.00</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULATORS TAB -->
+        <section id="calculators" class="tab-content">
+            <h2>Profession-Specific Calculators</h2>
+            <div class="calc-layout">
+                <div class="calc-sidebar">
+                    <label for="profession-select">Select Your Profession:</label>
+                    <select id="profession-select" onchange="switchProfession()">
+                        <option value="digital-marketing">Digital Marketing</option>
+                        <option value="tiktok-shop">TikTok Shop Management</option>
+                        <option value="video-editing">Video Editing</option>
+                        <option value="audio-editing">Audio Editing</option>
+                        <option value="graphic-design">Graphic Design</option>
+                        <option value="content-writing">Content Writing</option>
+                        <option value="social-media">Social Media Management</option>
+                        <option value="web-dev">Web Development</option>
+                        <option value="photography">Photography</option>
+                        <option value="e-commerce">E-Commerce</option>
+                        <option value="seo">SEO Specialist</option>
+                    </select>
+                </div>
+
+                <div class="calc-body">
+                    <!-- Dynamic fields wrapper -->
+                    <form id="calc-form" oninput="calculateProfessionEarnings()">
+                        <div id="dynamic-inputs">
+                            <!-- Injected by JavaScript -->
+                        </div>
+                    </form>
+
+                    <div class="results-box">
+                        <h3>Calculation Summary</h3>
+                        <p>Gross Revenue: <span class="curr-sym">₨</span><span id="res-gross">0.00</span></p>
+                        <p>Total Deductions/Fees: <span class="curr-sym">₨</span><span id="res-deductions">0.00</span></p>
+                        <p>Estimated Tax Owed: <span class="curr-sym">₨</span><span id="res-tax">0.00</span></p>
+                        <hr>
+                        <h4>Net Business Profit: <span class="curr-sym">₨</span><span id="res-net">0.00</span></h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOUSE EXPENSES TAB -->
+        <section id="expenses" class="tab-content">
+            <h2>Monthly House Expense Tracker</h2>
+            <form id="expense-form" oninput="calculateHouseExpenses()">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Housing (Rent / Council Tax / Mortgage):</label>
+                        <input type="number" id="exp-housing" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Utilities (Electricity, Gas, Water, Internet, Phone):</label>
+                        <input type="number" id="exp-utilities" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Daily Life (Groceries, Transport, Clothing):</label>
+                        <input type="number" id="exp-dailylife" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Health (Medical Insurance, Medicines):</label>
+                        <input type="number" id="exp-health" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Education (Tuition Fees, Books):</label>
+                        <input type="number" id="exp-education" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Family & Personal Care:</label>
+                        <input type="number" id="exp-family" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Dedicated Monthly Savings Goal:</label>
+                        <input type="number" id="exp-savings" value="0">
+                    </div>
+                </div>
+            </form>
+            <div class="results-box total-expense-box">
+                <h3>Total Household Expense: <span class="curr-sym">₨</span><span id="exp-total-val">0.00</span></h3>
+            </div>
+        </section>
+
+        <!-- PLATFORM COMPARISON TAB -->
+        <section id="comparison" class="tab-content">
+            <h2>Platform Fee Comparison Tool</h2>
+            <p>Enter your overall baseline quote to analyze the profit outcome across platforms.</p>
+            <div class="form-group" style="max-width: 400px; margin-bottom: 20px;">
+                <label>Project Value Deal Size:</label>
+                <input type="number" id="comp-project-val" value="1000" oninput="calculateComparison()">
+            </div>
+
+            <div class="grid-3">
+                <div class="card comparison-card">
+                    <h4>Fiverr (20% Fee)</h4>
+                    <p>Platform Cuts: <span class="curr-sym">₨</span><span id="comp-fiverr-fee">0.00</span></p>
+                    <h3>Takehome: <span class="curr-sym">₨</span><span id="comp-fiverr-take">0.00</span></h3>
+                </div>
+                <div class="card comparison-card">
+                    <h4>Upwork (10% Avg Sliding Fee)</h4>
+                    <p>Platform Cuts: <span class="curr-sym">₨</span><span id="comp-upwork-fee">0.00</span></p>
+                    <h3>Takehome: <span class="curr-sym">₨</span><span id="comp-upwork-take">0.00</span></h3>
+                </div>
+                <div class="card comparison-card direct-client">
+                    <h4>Direct Client (0% Fee)</h4>
+                    <p>Platform Cuts: <span class="curr-sym">₨</span>0.00</p>
+                    <h3>Takehome: <span class="curr-sym">₨</span><span id="comp-direct-take">0.00</span></h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVOICE GENERATOR TAB -->
+        <section id="invoice" class="tab-content">
+            <h2>Professional Invoice Generator</h2>
+            <div class="invoice-container">
+                <div class="invoice-form-side">
+                    <div class="form-group"><label>Your Name/Business:</label><input type="text" id="inv-seller" value="Freelance Studio"></div>
+                    <div class="form-group"><label>Client Name:</label><input type="text" id="inv-client" value="Acme Corp"></div>
+                    <div class="form-group"><label>Service Description:</label><input type="text" id="inv-desc" value="Web Design & Development Services"></div>
+                    <div class="form-group"><label>Total Amount Due:</label><input type="number" id="inv-amount" value="500"></div>
+                    <div class="form-group"><label>Invoice Date:</label><input type="date" id="inv-date"></div>
+                    <button class="btn-print" onclick="printInvoice()">Download / Print PDF</button>
+                </div>
+
+                <div class="invoice-preview" id="invoice-preview-area">
+                    <div class="invoice-header">
+                        <div>
+                            <h1 style="margin:0;">INVOICE</h1>
+                            <p id="p-seller">Freelance Studio</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p><strong>Date:</strong> <span id="p-date">--/--/----</span></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <p><strong>Billed To:</strong> <span id="p-client">Acme Corp</span></p>
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th style="text-align: right;">Line Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="p-desc">Web Design & Development Services</td>
+                                <td style="text-align: right;"><span class="curr-sym">₨</span><span id="p-amount">500.00</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="invoice-total">
+                        <h3>Grand Total: <span class="curr-sym">₨</span><span id="p-total-amount">500.00</span></h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Shaheed Benazir Bhutto Women University, Peshawar. Department of Computer Science.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
